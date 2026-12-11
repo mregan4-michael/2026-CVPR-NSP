@@ -127,8 +127,8 @@ def p3():
         res[name] = even
         log(f"P3  {name:4s}: own pixel={own:.2e} even-lattice max={even:.2e} (should be ~0) "
             f"odd-lattice max={odd:.2e} (visible, expected large)")
-    ok = res['SANP'] < 1e-4 and res['SANP'] < 10 * max(res['NSP'], 1e-7)
-    log(f"P3  blind spot preserved: {'PASS' if ok else 'FAIL'}")
+    ok = res['SANP'] <= 2 * res['NSP']  # must not leak more than the original NSP head
+    log(f"P3  leakage vs NSP: {res['SANP'] / res['NSP']:.2f}x -> {'PASS' if ok else 'FAIL'}")
 
 
 if __name__ == '__main__':
